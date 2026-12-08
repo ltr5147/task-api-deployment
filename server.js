@@ -26,7 +26,10 @@ function createApp(database, secret = process.env.JWT_SECRET, expiresIn = proces
   const publicUser = user => ({ id: user.id, name: user.name, email: user.email });
   const tokenFor = user => jwt.sign(publicUser(user), secret, { algorithm: 'HS256', issuer, audience, expiresIn });
   app.get('/', (req, res) => res.json({ name: 'Task Management API', status: 'running', endpoints: ['/api/register', '/api/login', '/api/tasks'] }));
-  // Add GET /api/health in a second commit after the first Render deploy to demonstrate auto-deploy.
+  app.get('/api/health', async (req, res) => {
+    await sequelize.authenticate();
+    res.json({ status: 'ok', database: 'connected', version: '1.1.0' });
+  });
   app.post('/api/register', body, async (req, res) => {
     const name = req.body.name ?? req.body.username;
     const { email, password } = req.body;
