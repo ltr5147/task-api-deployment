@@ -2,6 +2,12 @@
 
 Logan Runyan - Application Development I: Backend
 
+**Live API:** https://logan-task-api.onrender.com
+
+**GitHub:** https://github.com/ltr5147/task-api-deployment
+
+The deployed API passed live registration, login, authenticated task create/read/update/delete, and unauthenticated-access checks. The public `/api/health` endpoint checks database connectivity. The health-endpoint update was deployed through Render's API; GitHub-triggered automatic deployment still needs verification.
+
 Express, SQLite/Sequelize, bcrypt hashing, JWT authentication, task CRUD, CORS, and Render configuration. No starter URL was supplied, so this implements the assignment independently.
 
 ## Local setup
@@ -82,18 +88,9 @@ Copy the returned token. Set Postman Authorization to **Bearer Token**, or send 
 
 Task routes require authentication. Successful reads/updates/deletes return 200. Invalid input returns 400, missing/expired/invalid tokens 401, missing or inaccessible tasks 404. Errors have an `error` property. Users cannot assign tasks to another account. Password hashes are never returned. JWT verification checks the signature, HS256 algorithm, expiry, issuer, and audience. Logout does not revoke issued tokens; clients discard them and tokens expire naturally.
 
-## Required auto-deploy demonstration
+## Automatic deployment
 
-After the first version is live, add this public route in `server.js` before authentication and the 404 handler:
-
-```js
-app.get('/api/health', async (req, res) => {
-  await sequelize.authenticate();
-  res.json({ status: 'ok', database: 'connected', version: '1.1.0' });
-});
-```
-
-Commit and push, watch Render redeploy, then verify `/api/health` on the live URL. This must happen after the first deployment to demonstrate automatic deployment.
+The service is configured for automatic deploys from `main`, but the health-endpoint commit did not trigger a deployment automatically. Connect this GitHub repository through Render's Git provider integration in service Settings, then push a small change and verify that its deployment is triggered by the commit. A manual deployment does not demonstrate this assignment step.
 
 ## Verification and submission
 
